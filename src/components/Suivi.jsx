@@ -4,11 +4,11 @@ import { applies } from "../utils/Applies";
 export default function Suivi() {
     const suiviTab = applies.map(c => {
         return (
-            <tr>
+            <tr key={c.id}>
                 <td>{c.company}</td>
                 <td>{c.contact}</td>
                 <td>{c.position}</td>
-                <td>{c.status}</td>
+                <td className={c.status}>{c.status}</td>
                 <td>{c.nextAction}</td>
                 <td>{c.nextActionDate}</td>
                 <td>{c.city}</td>
@@ -18,7 +18,13 @@ export default function Suivi() {
     }
     )
 
-    return <table>
+    return <body>
+        
+    <div>
+        <h1>Suivi des Candidatures de Stage</h1>
+        </div>
+    <div>
+        <table>
         <thead>
             <tr>
                 <th>Entreprise</th>
@@ -35,4 +41,6 @@ export default function Suivi() {
             {suiviTab}
         </tbody>
     </table>
+    </div>
+    </body>
 }
