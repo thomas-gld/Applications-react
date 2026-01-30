@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 .SENT {
   background-color: yellow;
 }
@@ -6,3 +8,33 @@
   background-color: violet;
 }
 
+.REJECTED {
+  background-color: red
+}
+
+.TO_APPLY {
+  background-color: grey ;
+}
+
+.NO_RESPONSE {
+  background-color: orange;
+}
+
+td {
+  text-align: center;
+}
+
+div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+button {
+  color: white;
+  background-color: blue;
+}
+
+button:hover {
+  cursor: pointer;
+}
