@@ -1,49 +1,31 @@
 @import "tailwindcss";
 
 .SENT {
-  background-color: yellow;
+  background-color: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fde68a;
 }
 
 .INTERVIEW {
-  background-color: violet;
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #d8b4fe;
 }
 
 .REJECTED {
-  background-color: red
+  background-color: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
 }
 
 .TO_APPLY {
-  background-color: grey ;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
 }
 
 .NO_RESPONSE {
-  background-color: orange;
-}
-
-tr {
-  border: solid 2px black;
-}
-
-td {
-  text-align: center;
-}
-
-div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-button {
-  color: white;
-  background-color: blue;
-}
-
-button:hover {
-  cursor: pointer;
-}
-
-.title {
-  margin-top: 10px;
-  margin-bottom: 30px;
+  background-color: #ffedd5;
+  color: #9a3412;
+  border: 1px solid #fdba74;
 }

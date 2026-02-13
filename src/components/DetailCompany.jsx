@@ -8,7 +8,8 @@ export default function DetailCompany({setShowDetail, showDetail, backend, appli
 
     const [notes, setNotes] = useState(app.notes)
 
-    function handleClick() {
+    function handleClick(e) {
+        e.preventDefault()
         setShowDetail(null)
     }
 
@@ -18,26 +19,45 @@ export default function DetailCompany({setShowDetail, showDetail, backend, appli
     }
 
     return (
-    <>
-        <div>
-            <a className="text-blue-900 mb-3 underline" href="" onClick={handleClick}>Retour à la liste</a>
+        <div className="flex flex-col items-center max-w-2xl mx-auto mt-4">
+            <div className="self-start mb-6">
+                <a className="text-blue-600 hover:text-blue-800 underline cursor-pointer transition-colors" href="" onClick={handleClick}>
+                    ← Retour à la liste
+                </a>
+            </div>
+
+            <div className="w-full bg-white shadow-md rounded-lg p-8">
+                <h2 className="text-3xl font-bold mb-6">{app.company} <span className="text-gray-400">/</span> {app.position}</h2>
+
+                <div className="mb-6">
+                    <p className="text-lg font-medium">{app.contact}</p>
+                    <a href={`mailto:${app.email}`} className="text-blue-600 underline">{app.email}</a>
+                </div>
+
+                <div className="mb-2">
+                    <span className={`${app.status} inline-block px-3 py-1 rounded-full text-sm font-medium`}>
+                        {app.status}
+                    </span>
+                </div>
+
+                <hr className="my-6 border-gray-200" />
+
+                <div>
+                    <label className="block text-lg font-medium mb-2">Notes</label>
+                    <textarea
+                        onChange={(e) => setNotes(e.target.value)}
+                        value={notes}
+                        className="w-full border border-gray-300 rounded-md p-3 min-h-24 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        placeholder="Ajouter des notes..."
+                    />
+                    <button
+                        onClick={handleButton}
+                        className="mt-3 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded cursor-pointer transition-colors"
+                    >
+                        Enregistrer
+                    </button>
+                </div>
+            </div>
         </div>
-        <div>
-            <h2 className="text-3xl">{app.company} / {app.position}</h2>
-        </div>
-        <div className="mt-12">
-            <span>
-                <p className="text-xl">{app.contact}</p>
-                <p className="underline">{app.email}</p>
-            </span>
-        </div>
-        <div>
-            <p className="mt-12">
-                Notes
-            </p>
-            <input onChange={(e) => setNotes(e.target.value)} value={notes} className="border-2 pl-30" type="text" />
-            <button onClick={handleButton}>Enregistrer</button>
-        </div>
-        </>
     )
 }

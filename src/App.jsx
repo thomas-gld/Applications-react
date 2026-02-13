@@ -19,21 +19,17 @@ export default function App() {
     }, [])
 
     if (showDetail === null) {
-    return <>
-        <div>
-            <h1 className="text-5xl mt-8 mb-6 underline">Suivi des Candidatures de Stage</h1>
+    return <div className="min-h-screen bg-gray-50 flex flex-col items-center px-4">
+            <h1 className="text-4xl font-bold mt-10 mb-8 text-gray-800">Suivi des Candidatures de Stage</h1>
+            <Suivi applications={application} setShowDetail={setShowDetail} />
         </div>
-        <Suivi applications={application} setShowDetail={setShowDetail} />
-        </>
-    
+
     } else {
-        return <>
-        <div>
-            <h1 className="text-5xl mt-8 mb-6 underline">Suivi des Candidatures de Stage</h1>
+        return <div className="min-h-screen bg-gray-50 px-4">
+            <h1 className="text-4xl font-bold mt-10 mb-8 text-gray-800 text-center">Suivi des Candidatures de Stage</h1>
+            <DetailCompany backend={backendRef} setShowDetail={setShowDetail} showDetail={showDetail} applications={application} setApplication={setApplication} />
         </div>
-        <DetailCompany backend={backendRef} setShowDetail={setShowDetail} showDetail={showDetail} applications={application} setApplication={setApplication} />
-        </>
-    
+
     }
     
 }
