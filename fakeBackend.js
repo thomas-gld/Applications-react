@@ -159,6 +159,7 @@ export function createFakeBackend(options = {}) {
         email: payload.email,
         position: payload.position,
         status: payload.status,
+        notes: payload.notes,
         nextAction: typeof payload.nextAction === "string" ? payload.nextAction : "Aucune",
         nextActionDate: payload.nextActionDate ?? null,
         city: typeof payload.city === "string" ? payload.city : ""

@@ -1,28 +1,53 @@
+import { useState } from "react";
 import "tailwindcss";
 
 export default function NewApplication() {
+    const [company, setCompany] = useState("")
+    const [contact, setContact] = useState("")
+    const [email, setEmail] = useState("")
+    const [position, setPosition] = useState("")
+    const [city, setCity] = useState("")
+    const [payload, setPayload] = useState({})
+
+    function handlePayload() {
+        setPayload({
+            "company": company,
+            "contact": contact,
+            "email": email,
+            "position": position,
+            "status": "SENT",
+            "notes": "",
+            "city": city
+        })
+        console.log(payload)
+    }
+
     return <>
-    <div>
         <div>
             <label>Entreprise</label>
-            <input className="ml-5 mt-3 border" type="text" name="company" placeholder="" />
+            <input onChange={(e) => {setCompany(e.target.value)}} className="ml-5 mt-3 border" value={company} type="text" name="company" placeholder="" />
         </div>
         <div>
             <label>Contact</label>
-            <input className="ml-5 mt-3 border" type="text" name="contact" placeholder="" />
+            <input onChange={(e) => {setContact(e.target.value);
+            }} className="ml-5 mt-3 border" value={contact} type="text" name="contact" placeholder="" />
         </div>
         <div>
             <label>email</label>
-            <input className="ml-5 mt-3 border" type="email" name="company" placeholder="" />
+            <input onChange={(e) => {setEmail(e.target.value)}} className="ml-5 mt-3 border" value={email} type="email" name="company" placeholder="" />
         </div>  
         <div>
             <label>Position</label>
-            <input className="ml-5 mt-3 border" type="text" name="position" placeholder="" />
+            <input onChange={(e) => {setPosition(e.target.value)}} className="ml-5 mt-3 border" value={position} type="text" name="position" placeholder="" />
         </div>
         <div>
             <label>Ville</label>
-            <input className="ml-5 mt-3 border" type="text" name="city" placeholder="" />
+            <input onChange={(e) => {setCity(e.target.value)}} className="ml-5 mt-3 border" value={city} type="text" name="city" placeholder="" />
         </div>
-    </div>     
+        <div>
+            <button onClick={handlePayload} className="mt-5 py-1 px-2 rounded-lg bg-blue-600 hover:bg-blue-700 hover:cursor-pointer text-white border-collapse shadow-md">
+                Enregister
+            </button>
+        </div>
     </>
 }
