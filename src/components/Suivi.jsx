@@ -1,8 +1,16 @@
+import { useState } from "react";
 import "tailwindcss";
+import NewApplication from "./NewApplication";
 
 export default function Suivi({setShowDetail, applications}) {
     function handleClick(id) {
         setShowDetail(id)
+    }
+
+    const [newApp, setNewApp] = useState(false)
+
+    function handleNewApp() {
+        setNewApp(!newApp)
     }
 
     const suiviTab = applications.map(c => {
@@ -31,7 +39,7 @@ export default function Suivi({setShowDetail, applications}) {
         )
     })
 
-    return (
+    return (<>
         <div className="flex flex-col items-center">
             <table className="border-collapse shadow-md rounded-lg overflow-hidden">
                 <thead>
@@ -51,5 +59,11 @@ export default function Suivi({setShowDetail, applications}) {
                 </tbody>
             </table>
         </div>
+        <div>
+            <button onClick={handleNewApp} className="mt-10 bg-blue-600 hover:bg-blue-700 text-white text-3xl rounded-2xl cursor-pointer px-5 py-3">Nouvelle Candidature</button>
+        </div>
+            {newApp ? <div className="mt-7"><NewApplication/></div> : <div></div>}
+        </>
+        
     )
 }

@@ -2,20 +2,48 @@ import "tailwindcss";
 import { useState } from "react";
 
 
-export default function DetailCompany({setShowDetail, showDetail, backend, applications, setApplication}) {
+export default function DetailCompany({setShowDetail, showDetail, applications, backend, setApplication}) {
 
     const app = applications.find(a => a.id === showDetail)
 
     const [notes, setNotes] = useState(app.notes)
+    const [isSaved, setIsSaved] = useState("")
+    const [isOtherSaved, setIsOtherSaved] = useState("")
+    const [status, setStatus] = useState(app.status)
+    const [nextActionDate, setNextActionDate] = useState(app.nextActionDate)
+
+    function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+    }
 
     function handleClick(e) {
         e.preventDefault()
         setShowDetail(null)
     }
 
+    async function handleDate() {
+        const updated = await backend.current.updateApplication(showDetail, { nextActionDate })
+        setApplication(prev => prev.map(a => a.id === showDetail ? updated : a))
+        setIsOtherSaved("Changements sauvegardés")
+        await sleep(2000)
+        setIsOtherSaved("")
+    }
+
+    async function handleStatus() {
+        const updated = await backend.current.updateApplication(showDetail, { status })
+        setApplication(prev => prev.map(a => a.id === showDetail ? updated : a))
+        setIsOtherSaved("Changements sauvegardés")
+        await sleep(2000)
+        setIsOtherSaved("")
+    }
+
     async function handleButton() {
         const updated = await backend.current.updateApplication(showDetail, { notes })
         setApplication(prev => prev.map(a => a.id === showDetail ? updated : a))
+        setIsSaved("Notes sauvegardées")
+        await sleep(2000)
+        setIsSaved("")
+
     }
 
     return (
@@ -40,6 +68,28 @@ export default function DetailCompany({setShowDetail, showDetail, backend, appli
                     </span>
                 </div>
 
+                <div>
+                    <span>
+                    <select value={status} name="status" id="status" onChange={(e) => setStatus(e.target.value)}>
+                        <option value="SENT">Envoyé</option>
+                        <option value="INTERVIEW">Interview</option>
+                        <option value="REJECTED">Rejeté</option>
+                        <option value="TO_APPLY">A candidater</option>
+                        <option value="NO_RESPONSE">Sans réponses</option>
+                    </select>
+                    <button onClick={handleStatus} className="ml-5  bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded cursor-pointer transition-colors">
+                        Valider
+                    </button>
+                    </span>
+                    <span>
+                    <input onChange={(e) => setNextActionDate(e.target.value)} className="ml-5" type="date" value={nextActionDate} />
+                    <button onClick={handleDate} className="ml-5  bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded cursor-pointer transition-colors">
+                        Valider
+                    </button>
+                    </span>
+                    <p className="mt-2 text-green-600">{isOtherSaved}</p>
+                </div>
+
                 <hr className="my-6 border-gray-200" />
 
                 <div>
@@ -56,6 +106,7 @@ export default function DetailCompany({setShowDetail, showDetail, backend, appli
                     >
                         Enregistrer
                     </button>
+                    <p className="mt-2 text-green-600">{isSaved}</p>
                 </div>
             </div>
         </div>
