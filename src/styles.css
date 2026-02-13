@@ -20,6 +20,10 @@
   background-color: orange;
 }
 
+tr {
+  border: solid 2px black;
+}
+
 td {
   text-align: center;
 }
@@ -37,4 +41,9 @@ button {
 
 button:hover {
   cursor: pointer;
+}
+
+.title {
+  margin-top: 10px;
+  margin-bottom: 30px;
 }

@@ -1,6 +1,6 @@
 export const applies = [
   {
-    "id": "app_001",
+    "id": 0,
     "company": "OpenTech",
     "contact": "Claire Martin",
     "email": "claire.martin@opentech.io",
@@ -8,10 +8,12 @@ export const applies = [
     "status": "SENT",
     "nextAction": "Relancer",
     "nextActionDate": "2026-02-01",
-    "city": "Paris"
+    "city": "Paris",
+    "notes": "titi"
+
   },
   {
-    "id": "app_002",
+    "id": 1,
     "company": "DataForge",
     "contact": "Thomas Bernard",
     "email": "thomas.bernard@dataforge.fr",
@@ -19,10 +21,11 @@ export const applies = [
     "status": "INTERVIEW",
     "nextAction": "Préparer l’entretien",
     "nextActionDate": "2026-01-20",
-    "city": "Lyon"
+    "city": "Lyon",
+    "notes": "tata"
   },
   {
-    "id": "app_003",
+    "id": 2,
     "company": "GreenSoft",
     "contact": "Sarah Lopez",
     "email": "sarah@greensoft.org",
@@ -30,10 +33,11 @@ export const applies = [
     "status": "REJECTED",
     "nextAction": "Aucune",
     "nextActionDate": null,
-    "city": "Remote"
+    "city": "Remote",
+    "notes": "tatata"
   },
   {
-    "id": "app_004",
+    "id": 3,
     "company": "CloudNova",
     "contact": "Julien Roche",
     "email": "julien.roche@cloudnova.com",
@@ -41,10 +45,11 @@ export const applies = [
     "status": "TO_APPLY",
     "nextAction": "Envoyer la candidature",
     "nextActionDate": "2026-01-18",
-    "city": "Toulouse"
+    "city": "Toulouse",
+    "notes": "toto"
   },
   {
-    "id": "app_005",
+    "id": 4,
     "company": "FinEdge",
     "contact": "Nicolas Petit",
     "email": "nicolas.petit@finedge.fr",
@@ -52,6 +57,7 @@ export const applies = [
     "status": "NO_RESPONSE",
     "nextAction": "Relancer",
     "nextActionDate": "2026-01-25",
-    "city": "Paris"
+    "city": "Paris",
+    "notes": "tata"
   }
 ]

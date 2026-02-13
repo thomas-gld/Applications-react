@@ -1,13 +1,14 @@
-import { applies } from "../utils/Applies";
+//import { createFakeBackend } from "../../fakeBackend";
 import "tailwindcss";
+//import { applies } from "../utils/Applies";
 
 
-export default function Suivi({setShowDetail}) {
-    function handleClick() {
-        setShowDetail(true)
+export default function Suivi({setShowDetail, applications}) {
+    function handleClick(id) {
+        setShowDetail(id)
     }
 
-    const suiviTab = applies.map(c => {
+    const suiviTab = applications.map(c => {
         return (
             <tr key={c.id}>
                 <td>{c.company}</td>
@@ -17,7 +18,7 @@ export default function Suivi({setShowDetail}) {
                 <td>{c.nextAction}</td>
                 <td>{c.nextActionDate}</td>
                 <td>{c.city}</td>
-                <td><button onClick={handleClick}>Détails</button></td>
+                <td><button onClick={() => handleClick(c.id)}>Détails</button></td>
             </tr>
         )
     }
@@ -26,17 +27,17 @@ export default function Suivi({setShowDetail}) {
     return <body>
         
     <div>
-        <table class="table-auto border-separate border-spacing-2 border border-gray-400 dark:border-gray-500">
+        <table className="table-auto border-separate border-spacing-2 border border-gray-400 dark:border-gray-500">
         <thead>
             <tr>
-                <th class="text-3xl font-bold ">Entreprise</th>
-                <th class="text-2xl font-bold ">Contact</th>
-                <th class="text-2xl font-bold ">Poste</th>
-                <th class="text-2xl font-bold ">Statut</th>
-                <th class="text-2xl font-bold ">Prochaine action</th>
-                <th class="text-2xl font-bold ">Echéance</th>
-                <th class="text-2xl font-bold ">Ville</th>
-                <th class="text-2xl font-bold "></th>
+                <th className="text-3xl font-bold ">Entreprise</th>
+                <th className="text-2xl font-bold ">Contact</th>
+                <th className="text-2xl font-bold ">Poste</th>
+                <th className="text-2xl font-bold ">Statut</th>
+                <th className="text-2xl font-bold ">Prochaine action</th>
+                <th className="text-2xl font-bold ">Echéance</th>
+                <th className="text-2xl font-bold ">Ville</th>
+                <th className="text-2xl font-bold "></th>
             </tr>
         </thead>
         <tbody>
