@@ -45,7 +45,7 @@ export default function NewApplication() {
             <input onChange={(e) => {setCity(e.target.value)}} className="ml-5 mt-3 border" value={city} type="text" name="city" placeholder="" />
         </div>
         <div>
-            <button onClick={handlePayload} className="mt-5 py-1 px-2 rounded-lg bg-blue-600 hover:bg-blue-700 hover:cursor-pointer text-white border-collapse shadow-md">
+            <button onClick={handlePayload} className="mt-5 ml-25 py-1 px-2 rounded-lg bg-blue-600 hover:bg-linear-to-r from-sky-800 via-emerald-600 to-yellow-600 hover:cursor-pointer text-white">
                 Enregister
             </button>
         </div>

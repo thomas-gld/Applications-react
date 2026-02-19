@@ -3,7 +3,6 @@ import Suivi from "./components/Suivi";
 import DetailCompany from "./components/DetailCompany";
 import { useState, useRef, useEffect } from "react";
 import { createFakeBackend } from "../fakeBackend";
-import NewApplication from "./components/NewApplication";
 
 export default function App() {
     const [showDetail, setShowDetail] = useState(null)
@@ -34,17 +33,12 @@ export default function App() {
     }
 
     if (showDetail === null) {
-        return <div className="min-h-screen bg-gray-50 flex flex-col items-center px-4">
-            <h1 className="text-4xl font-bold mt-10 mb-8 underline text-gray-800">Suivi des Candidatures de Stage</h1>
+        return <div className="bg-linear-to-b from-sky-400 via-emerald-300 to-yellow-500 min-h-screen flex flex-col items-center px-4">
+            <h1 className="bg-yellow-300/90 text-red-800 text-shadow-lg/20 text-4xl rounded-lg tracking-widest p-5 font-bold mt-10 mb-8 underline">Suivi des Candidatures de Stage</h1>
             <Suivi applications={application} setShowDetail={setShowDetail} />
         </div>
     }
     
-    else if (showDetail === "newApp") {
-        return <div className="min-h-screen bg-gray-50 flex flex-col items-center px-4 text-2xl">
-            <NewApplication/>
-        </div>
-    }
     
     else {
         return <div className="min-h-screen bg-gray-50 px-4">
